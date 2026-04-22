@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delete Coupon{% endblock %}
+{% block content %}
+  <h1 class="h4 mb-3">Delete coupon</h1>
+  <div class="alert alert-warning">
+    Are you sure you want to delete <strong>{{ object.code }}</strong>?
+  </div>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a class="btn btn-outline-secondary" href="{% url 'coupons:admin_list' %}">Cancel</a>
+  </form>
+{% endblock %}
+

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Coupon{% endblock %}
+{% block content %}
+  <h1 class="h4 mb-3">Coupon</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="mb-3">
+      <label class="form-label">Code</label>
+      {{ form.code }}
+      <div class="text-danger small">{{ form.code.errors }}</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Discount percentage</label>
+      {{ form.discount_percentage }}
+      <div class="text-danger small">{{ form.discount_percentage.errors }}</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Expiry date</label>
+      {{ form.expiry_date }}
+      <div class="text-danger small">{{ form.expiry_date.errors }}</div>
+      <div class="text-muted small">Use your local time.</div>
+    </div>
+    <div class="form-check mb-3">
+      {{ form.is_active }}
+      <label class="form-check-label">Active</label>
+      <div class="text-danger small">{{ form.is_active.errors }}</div>
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-outline-secondary" href="{% url 'coupons:admin_list' %}">Cancel</a>
+  </form>
+{% endblock %}
+

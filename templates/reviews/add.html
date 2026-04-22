@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Add Review{% endblock %}
+{% block content %}
+  <h1 class="h4 mb-3">Add review for {{ product.title }}</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="mb-3">
+      <label class="form-label">Rating (1-5)</label>
+      {{ form.rating }}
+      <div class="text-danger small">{{ form.rating.errors }}</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Comment</label>
+      {{ form.comment }}
+      <div class="text-danger small">{{ form.comment.errors }}</div>
+    </div>
+    <button class="btn btn-primary" type="submit">Submit</button>
+    <a class="btn btn-outline-secondary" href="{{ product.get_absolute_url }}">Cancel</a>
+  </form>
+{% endblock %}
+

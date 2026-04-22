@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <div class="row">
+    <div class="col-lg-3 mb-3">
+      <div class="list-group">
+        <a class="list-group-item list-group-item-action active" href="{% url 'accounts:dashboard' %}">Overview</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'products:admin_list' %}">Manage Products</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'coupons:admin_list' %}">Manage Coupons</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'orders:admin_list' %}">View Orders</a>
+      </div>
+    </div>
+    <div class="col-lg-9">
+      <h1 class="h3 mb-3">Admin Dashboard</h1>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="text-muted small">Total Products</div>
+              <div class="display-6">{{ total_products }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="text-muted small">Total Orders</div>
+              <div class="display-6">{{ total_orders }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="text-muted small">Total Users</div>
+              <div class="display-6">{{ total_users }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
